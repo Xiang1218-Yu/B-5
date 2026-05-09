@@ -70,3 +70,61 @@ export interface DataMetric {
   change: number;
   type: 'up' | 'down';
 }
+
+// 任务优先级
+export type TaskPriority = 'low' | 'medium' | 'high' | 'urgent';
+
+// 任务状态（看板列）
+export type TaskStatus = 'todo' | 'in-progress' | 'review' | 'done';
+
+// 任务类型
+export interface Task {
+  id: string;
+  title: string;
+  description?: string;
+  priority: TaskPriority;
+  status: TaskStatus;
+  projectId?: string;
+  projectTitle?: string;
+  assignee?: string;
+  dueDate?: string;
+  createdAt: string;
+  completedAt?: string;
+  tags?: string[];
+}
+
+// 日程事件类型
+export interface ScheduleEvent {
+  id: string;
+  title: string;
+  description?: string;
+  startTime: string;
+  endTime: string;
+  projectId?: string;
+  projectTitle?: string;
+  type: 'shooting' | 'meeting' | 'deadline' | 'other';
+  reminder?: number;
+}
+
+// 待办事项类型
+export interface TodoItem {
+  id: string;
+  title: string;
+  completed: boolean;
+  createdAt: string;
+  completedAt?: string;
+  dueDate?: string;
+  category?: string;
+}
+
+// 提醒类型
+export interface Reminder {
+  id: string;
+  title: string;
+  message: string;
+  dueDate: string;
+  isUrgent: boolean;
+  isRead: boolean;
+  type: 'task' | 'schedule' | 'todo';
+  relatedId: string;
+}
