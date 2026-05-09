@@ -29,6 +29,7 @@ const MainLayout: React.FC = () => {
   const menuItems = [
     { name: '工作台', path: '/dashboard', icon: <Icons.Dashboard />, rootPath: '/dashboard' },
     { name: '项目管理', path: '/project', icon: <Icons.Project />, rootPath: '/project' },
+    { name: '任务日程', path: '/task-schedule', icon: <Icons.TaskSchedule />, rootPath: '/task-schedule' },
     { name: '脚本编辑器', path: defaultScriptPath, icon: <Icons.Script />, rootPath: '/script' },
     { name: '数据看板', path: '/data', icon: <Icons.Data />, rootPath: '/data' },
     { name: '团队管理', path: '/team', icon: <Icons.Team />, rootPath: '/team' },

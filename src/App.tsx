@@ -14,6 +14,7 @@ const NewScript = React.lazy(() => import('./pages/NewScript'));
 const DataBoard = React.lazy(() => import('./pages/DataBoard'));
 const TeamManagement = React.lazy(() => import('./pages/TeamManagement'));
 const BrandManagement = React.lazy(() => import('./pages/BrandManagement'));
+const TaskSchedule = React.lazy(() => import('./pages/TaskSchedule'));
 const Login = React.lazy(() => import('./pages/Login'));
 
 const LoadingFallback = () => (
@@ -41,6 +42,7 @@ const App: React.FC = () => {
               <Route path="data" element={<DataBoard />} />
               <Route path="team" element={<TeamManagement />} />
               <Route path="brand" element={<BrandManagement />} />
+              <Route path="task-schedule" element={<TaskSchedule />} />
             </Route>
             <Route path="*" element={<Navigate to="/" replace />} />
           </Routes>
