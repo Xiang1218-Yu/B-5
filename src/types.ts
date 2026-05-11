@@ -70,3 +70,106 @@ export interface DataMetric {
   change: number;
   type: 'up' | 'down';
 }
+
+/**
+ * 任务优先级枚举
+ */
+export enum TaskPriority {
+  LOW = 'low',
+  MEDIUM = 'medium',
+  HIGH = 'high',
+  URGENT = 'urgent'
+}
+
+/**
+ * 任务状态枚举（看板列状态）
+ */
+export enum TaskStatus {
+  TODO = 'todo',
+  IN_PROGRESS = 'in_progress',
+  REVIEW = 'review',
+  DONE = 'done'
+}
+
+/**
+ * 任务标签类型
+ */
+export interface TaskTag {
+  id: string;
+  name: string;
+  color: string;
+}
+
+/**
+ * 任务接口
+ */
+export interface Task {
+  id: string;
+  projectId: string;
+  title: string;
+  description: string;
+  status: TaskStatus;
+  priority: TaskPriority;
+  assigneeId?: string;
+  assigneeName?: string;
+  dueDate: string;
+  tags: TaskTag[];
+  createdAt: string;
+  updatedAt: string;
+  order: number;
+}
+
+/**
+ * 日程事件类型枚举
+ */
+export enum ScheduleEventType {
+  SHOOTING = 'shooting',
+  MEETING = 'meeting',
+  REVIEW = 'review',
+  DEADLINE = 'deadline',
+  OTHER = 'other'
+}
+
+/**
+ * 日程事件接口
+ */
+export interface ScheduleEvent {
+  id: string;
+  projectId?: string;
+  title: string;
+  description: string;
+  type: ScheduleEventType;
+  startDate: string;
+  endDate: string;
+  location?: string;
+  reminder?: boolean;
+  reminderMinutes?: number;
+  createdAt: string;
+}
+
+/**
+ * 待办事项接口
+ */
+export interface TodoItem {
+  id: string;
+  title: string;
+  completed: boolean;
+  dueDate?: string;
+  priority: TaskPriority;
+  createdAt: string;
+  category?: string;
+}
+
+/**
+ * 提醒通知接口
+ */
+export interface ReminderNotification {
+  id: string;
+  taskId?: string;
+  eventId?: string;
+  title: string;
+  message: string;
+  type: 'task' | 'event';
+  dueDate: string;
+  read: boolean;
+}
