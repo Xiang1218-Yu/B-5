@@ -1,5 +1,5 @@
 import { createApi, fetchBaseQuery } from '@reduxjs/toolkit/query/react';
-import { Project, DataMetric, Character, TeamMember, Brand } from '@/types';
+import { Project, DataMetric, Character, TeamMember, Brand, Task, ScheduleEvent, TodoItem } from '@/types';
 
 interface PartialState {
   auth: {
@@ -43,6 +43,147 @@ const DEFAULT_BRANDS: Brand[] = [
   { id: 'b2', name: '未来剧场', slogan: '触碰明日之光', logo: 'https://picsum.photos/100/100?random=21', primaryColor: '#0f172a', secondaryColor: '#334155', projectCount: 5, updatedAt: '2023-10-22' },
 ];
 
+const DEFAULT_TASKS: Task[] = [
+  {
+    id: 't1',
+    projectId: '1',
+    title: '完成第一幕剧本创作',
+    description: '撰写《星际猫咖》第一季第一幕的完整剧本内容',
+    status: 'in_progress',
+    priority: 'high',
+    assigneeId: 'm1',
+    assigneeName: '喵酱',
+    dueDate: new Date(Date.now() + 2 * 24 * 60 * 60 * 1000).toISOString(),
+    tags: [{ id: 'tag1', name: '剧本', color: 'bg-blue-500' }],
+    createdAt: new Date().toISOString(),
+    updatedAt: new Date().toISOString(),
+    order: 0
+  },
+  {
+    id: 't2',
+    projectId: '1',
+    title: '确认拍摄场地',
+    description: '联系场地负责人确认拍摄时间和场地布置要求',
+    status: 'todo',
+    priority: 'medium',
+    assigneeId: 'm2',
+    assigneeName: '小派',
+    dueDate: new Date(Date.now() + 5 * 24 * 60 * 60 * 1000).toISOString(),
+    tags: [{ id: 'tag2', name: '拍摄', color: 'bg-violet-500' }],
+    createdAt: new Date().toISOString(),
+    updatedAt: new Date().toISOString(),
+    order: 1
+  },
+  {
+    id: 't3',
+    projectId: '1',
+    title: '后期特效制作',
+    description: '完成第一集的特效合成和调色工作',
+    status: 'review',
+    priority: 'medium',
+    assigneeId: 'm3',
+    assigneeName: '老李',
+    dueDate: new Date(Date.now() - 1 * 24 * 60 * 60 * 1000).toISOString(),
+    tags: [{ id: 'tag3', name: '后期', color: 'bg-emerald-500' }],
+    createdAt: new Date().toISOString(),
+    updatedAt: new Date().toISOString(),
+    order: 0
+  },
+  {
+    id: 't4',
+    projectId: '2',
+    title: '角色定妆照拍摄',
+    description: '安排演员进行定妆照拍摄，用于宣传物料',
+    status: 'done',
+    priority: 'low',
+    assigneeId: 'm1',
+    assigneeName: '喵酱',
+    dueDate: new Date(Date.now() - 3 * 24 * 60 * 60 * 1000).toISOString(),
+    tags: [{ id: 'tag4', name: '美术', color: 'bg-amber-500' }],
+    createdAt: new Date().toISOString(),
+    updatedAt: new Date().toISOString(),
+    order: 0
+  }
+];
+
+const DEFAULT_EVENTS: ScheduleEvent[] = [
+  {
+    id: 'e1',
+    projectId: '1',
+    title: '第一集开拍',
+    description: '《星际猫咖》第一季第一集正式开拍',
+    type: 'shooting',
+    startDate: new Date(Date.now() + 3 * 24 * 60 * 60 * 1000).toISOString(),
+    endDate: new Date(Date.now() + 3 * 24 * 60 * 60 * 1000 + 4 * 60 * 60 * 1000).toISOString(),
+    location: 'A号摄影棚',
+    reminder: true,
+    reminderMinutes: 60,
+    createdAt: new Date().toISOString()
+  },
+  {
+    id: 'e2',
+    projectId: '1',
+    title: '剧本评审会议',
+    description: '讨论第一幕剧本的修改意见',
+    type: 'meeting',
+    startDate: new Date(Date.now() + 1 * 24 * 60 * 60 * 1000 + 10 * 60 * 60 * 1000).toISOString(),
+    endDate: new Date(Date.now() + 1 * 24 * 60 * 60 * 1000 + 12 * 60 * 60 * 1000).toISOString(),
+    location: '会议室B',
+    reminder: true,
+    reminderMinutes: 30,
+    createdAt: new Date().toISOString()
+  },
+  {
+    id: 'e3',
+    projectId: '2',
+    title: '项目截止日',
+    description: '《代码之恋》微电影项目交付截止',
+    type: 'deadline',
+    startDate: new Date(Date.now() + 14 * 24 * 60 * 60 * 1000).toISOString(),
+    endDate: new Date(Date.now() + 14 * 24 * 60 * 60 * 1000).toISOString(),
+    reminder: true,
+    reminderMinutes: 1440,
+    createdAt: new Date().toISOString()
+  }
+];
+
+const DEFAULT_TODOS: TodoItem[] = [
+  {
+    id: 'todo1',
+    title: '回复导演邮件',
+    completed: false,
+    priority: 'high',
+    createdAt: new Date().toISOString(),
+    category: '工作'
+  },
+  {
+    id: 'todo2',
+    title: '整理拍摄素材',
+    completed: true,
+    dueDate: new Date(Date.now() - 1 * 24 * 60 * 60 * 1000).toISOString(),
+    priority: 'medium',
+    createdAt: new Date().toISOString(),
+    category: '工作'
+  },
+  {
+    id: 'todo3',
+    title: '购买咖啡',
+    completed: false,
+    priority: 'low',
+    createdAt: new Date().toISOString(),
+    category: '生活'
+  },
+  {
+    id: 'todo4',
+    title: '学习新的剪辑技巧',
+    completed: false,
+    dueDate: new Date(Date.now() + 7 * 24 * 60 * 60 * 1000).toISOString(),
+    priority: 'medium',
+    createdAt: new Date().toISOString(),
+    category: '学习'
+  }
+];
+
 export const apiSlice = createApi({
   reducerPath: 'api',
   baseQuery: fetchBaseQuery({
@@ -56,7 +197,7 @@ export const apiSlice = createApi({
       return headers;
     },
   }),
-  tagTypes: ['Project', 'Script', 'User', 'Analytics', 'Team', 'Brand'],
+  tagTypes: ['Project', 'Script', 'User', 'Analytics', 'Team', 'Brand', 'Task', 'ScheduleEvent', 'TodoItem'],
   endpoints: (builder) => ({
     // Removed generic type arguments to fix "Untyped function calls may not accept type arguments" errors
     getDashboardStats: builder.query({
@@ -256,6 +397,123 @@ export const apiSlice = createApi({
         return { data: undefined };
       },
       invalidatesTags: ['Project']
+    }),
+    getTasks: builder.query({
+      async queryFn() {
+        const saved = localStorage.getItem('mock_tasks');
+        const data: Task[] = saved ? JSON.parse(saved) : DEFAULT_TASKS;
+        return { data };
+      },
+      providesTags: ['Task']
+    }),
+    createTask: builder.mutation({
+      async queryFn(newTask: Task) {
+        const saved = localStorage.getItem('mock_tasks');
+        const current = saved ? JSON.parse(saved) : DEFAULT_TASKS;
+        const updated = [newTask, ...current];
+        localStorage.setItem('mock_tasks', JSON.stringify(updated));
+        return { data: newTask };
+      },
+      invalidatesTags: ['Task']
+    }),
+    updateTask: builder.mutation({
+      async queryFn({ id, changes }: { id: string; changes: Partial<Task> }) {
+        const saved = localStorage.getItem('mock_tasks');
+        const current: Task[] = saved ? JSON.parse(saved) : DEFAULT_TASKS;
+        const updated = current.map(t => t.id === id ? { ...t, ...changes, updatedAt: new Date().toISOString() } : t);
+        localStorage.setItem('mock_tasks', JSON.stringify(updated));
+        const updatedTask = updated.find(t => t.id === id);
+        return { data: updatedTask! };
+      },
+      invalidatesTags: ['Task']
+    }),
+    deleteTask: builder.mutation({
+      async queryFn(id: string) {
+        const saved = localStorage.getItem('mock_tasks');
+        const current: Task[] = saved ? JSON.parse(saved) : DEFAULT_TASKS;
+        const updated = current.filter(t => t.id !== id);
+        localStorage.setItem('mock_tasks', JSON.stringify(updated));
+        return { data: undefined };
+      },
+      invalidatesTags: ['Task']
+    }),
+    getScheduleEvents: builder.query({
+      async queryFn() {
+        const saved = localStorage.getItem('mock_events');
+        const data: ScheduleEvent[] = saved ? JSON.parse(saved) : DEFAULT_EVENTS;
+        return { data };
+      },
+      providesTags: ['ScheduleEvent']
+    }),
+    createScheduleEvent: builder.mutation({
+      async queryFn(newEvent: ScheduleEvent) {
+        const saved = localStorage.getItem('mock_events');
+        const current = saved ? JSON.parse(saved) : DEFAULT_EVENTS;
+        const updated = [newEvent, ...current];
+        localStorage.setItem('mock_events', JSON.stringify(updated));
+        return { data: newEvent };
+      },
+      invalidatesTags: ['ScheduleEvent']
+    }),
+    updateScheduleEvent: builder.mutation({
+      async queryFn({ id, changes }: { id: string; changes: Partial<ScheduleEvent> }) {
+        const saved = localStorage.getItem('mock_events');
+        const current: ScheduleEvent[] = saved ? JSON.parse(saved) : DEFAULT_EVENTS;
+        const updated = current.map(e => e.id === id ? { ...e, ...changes } : e);
+        localStorage.setItem('mock_events', JSON.stringify(updated));
+        const updatedEvent = updated.find(e => e.id === id);
+        return { data: updatedEvent! };
+      },
+      invalidatesTags: ['ScheduleEvent']
+    }),
+    deleteScheduleEvent: builder.mutation({
+      async queryFn(id: string) {
+        const saved = localStorage.getItem('mock_events');
+        const current: ScheduleEvent[] = saved ? JSON.parse(saved) : DEFAULT_EVENTS;
+        const updated = current.filter(e => e.id !== id);
+        localStorage.setItem('mock_events', JSON.stringify(updated));
+        return { data: undefined };
+      },
+      invalidatesTags: ['ScheduleEvent']
+    }),
+    getTodoItems: builder.query({
+      async queryFn() {
+        const saved = localStorage.getItem('mock_todos');
+        const data: TodoItem[] = saved ? JSON.parse(saved) : DEFAULT_TODOS;
+        return { data };
+      },
+      providesTags: ['TodoItem']
+    }),
+    createTodoItem: builder.mutation({
+      async queryFn(newTodo: TodoItem) {
+        const saved = localStorage.getItem('mock_todos');
+        const current = saved ? JSON.parse(saved) : DEFAULT_TODOS;
+        const updated = [newTodo, ...current];
+        localStorage.setItem('mock_todos', JSON.stringify(updated));
+        return { data: newTodo };
+      },
+      invalidatesTags: ['TodoItem']
+    }),
+    updateTodoItem: builder.mutation({
+      async queryFn({ id, changes }: { id: string; changes: Partial<TodoItem> }) {
+        const saved = localStorage.getItem('mock_todos');
+        const current: TodoItem[] = saved ? JSON.parse(saved) : DEFAULT_TODOS;
+        const updated = current.map(t => t.id === id ? { ...t, ...changes } : t);
+        localStorage.setItem('mock_todos', JSON.stringify(updated));
+        const updatedTodo = updated.find(t => t.id === id);
+        return { data: updatedTodo! };
+      },
+      invalidatesTags: ['TodoItem']
+    }),
+    deleteTodoItem: builder.mutation({
+      async queryFn(id: string) {
+        const saved = localStorage.getItem('mock_todos');
+        const current: TodoItem[] = saved ? JSON.parse(saved) : DEFAULT_TODOS;
+        const updated = current.filter(t => t.id !== id);
+        localStorage.setItem('mock_todos', JSON.stringify(updated));
+        return { data: undefined };
+      },
+      invalidatesTags: ['TodoItem']
     })
   }),
 });
@@ -275,5 +533,17 @@ export const {
   useGetProjectByIdQuery,
   useCreateProjectMutation,
   useUpdateProjectMutation,
-  useDeleteProjectMutation
+  useDeleteProjectMutation,
+  useGetTasksQuery,
+  useCreateTaskMutation,
+  useUpdateTaskMutation,
+  useDeleteTaskMutation,
+  useGetScheduleEventsQuery,
+  useCreateScheduleEventMutation,
+  useUpdateScheduleEventMutation,
+  useDeleteScheduleEventMutation,
+  useGetTodoItemsQuery,
+  useCreateTodoItemMutation,
+  useUpdateTodoItemMutation,
+  useDeleteTodoItemMutation
 } = apiSlice;
